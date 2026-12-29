@@ -112,9 +112,26 @@ export EDITOR='vim'
 # Load aliases file
 [ -s "$HOME/dotfiles/.bash_aliases" ] && \. "$HOME/dotfiles/.bash_aliases"
 
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+if [[ "$OSTYPE" == darwin* ]]; then
+  # macOS-only aliases, PATH tweaks, or commands
+  export PATH="$(brew --prefix libpq)/bin:$PATH"
+
+  # fnm
+  FNM_PATH="/opt/homebrew/opt/fnm/bin"
+  if [ -d "$FNM_PATH" ]; then
+    eval "$(fnm env --use-on-cd --shell zsh)"
+  fi
+fi
+
+if [[ "$OSTYPE" == linux* ]]; then
+  # linux-only aliases, PATH tweaks, or commands
+
+  # fnm
+  FNM_PATH="$HOME/.local/share/fnm"
+  if [ -d "$FNM_PATH" ]; then
+    eval "$(fnm env --use-on-cd --shell zsh)"
+  fi
+fi
 
 autoload -U +X bashcompinit && bashcompinit
 complete -o nospace -C /usr/local/bin/terraform terraform

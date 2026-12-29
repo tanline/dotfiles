@@ -8,7 +8,7 @@ export ZSH="$HOME/.oh-my-zsh"
 # load a random theme each time oh-my-zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/robbyrussell/oh-my-zsh/wiki/Themes
-ZSH_THEME="agnoster-crimson" # set by `omz`
+ZSH_THEME="ys" # set by `omz`
 
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -128,6 +128,7 @@ fi
 
 if [[ "$OSTYPE" == linux* ]]; then
   # linux-only aliases, PATH tweaks, or commands
+  ZSH_THEME="agnoster-crimson" # set by `omz`
 
   # fnm
   FNM_PATH="$HOME/.local/share/fnm"
@@ -138,9 +139,6 @@ if [[ "$OSTYPE" == linux* ]]; then
   export PATH=$PATH:/usr/local/go/bin
   export PATH="$PATH:$(go env GOPATH)/bin"
 fi
-
-PROMPT='%{%f%b%k%}$(build_prompt)
-%(?.%F{211}.%F{210})%1{❯%}%f '
 
 autoload -U +X bashcompinit && bashcompinit
 complete -o nospace -C /usr/local/bin/terraform terraform

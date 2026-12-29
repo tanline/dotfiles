@@ -38,6 +38,8 @@ alias myip='curl http://whatismyip.akamai.com/ ; echo'
 
 alias flw='less +F'
 
+alias bat='batcat'
+
 if [ -f "$HOME/dotfiles/.work_aliases" ]; then
   . "$HOME/dotfiles/.work_aliases"
 fi

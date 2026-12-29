@@ -2,13 +2,13 @@
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
 # Path to your oh-my-zsh installation.
-export ZSH="/Users/tanpreet/.oh-my-zsh"
+export ZSH="$HOME/.oh-my-zsh"
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/robbyrussell/oh-my-zsh/wiki/Themes
-ZSH_THEME="ys"
+ZSH_THEME="agnoster-crimson" # set by `omz`
 
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -70,6 +70,7 @@ HYPHEN_INSENSITIVE="true"
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(
   fzf
+  zsh-syntax-highlighting
 )
 
 # FZF plugin options
@@ -88,6 +89,8 @@ export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
 
 # You may need to manually set your language environment
 # export LANG=en_US.UTF-8
+export LANG=en_US.UTF-8
+export LC_CTYPE=en_US.UTF-8
 
 # Preferred editor for local and remote sessions
 # if [[ -n $SSH_CONNECTION ]]; then
@@ -131,7 +134,18 @@ if [[ "$OSTYPE" == linux* ]]; then
   if [ -d "$FNM_PATH" ]; then
     eval "$(fnm env --use-on-cd --shell zsh)"
   fi
+
+  export PATH=$PATH:/usr/local/go/bin
+  export PATH="$PATH:$(go env GOPATH)/bin"
 fi
+
+PROMPT='%{%f%b%k%}$(build_prompt)
+%(?.%F{211}.%F{210})%1{❯%}%f '
 
 autoload -U +X bashcompinit && bashcompinit
 complete -o nospace -C /usr/local/bin/terraform terraform
+
+# >>> Codex installer >>>
+export PATH="$HOME/.local/bin:$PATH"
+# <<< Codex installer <<<
+#
